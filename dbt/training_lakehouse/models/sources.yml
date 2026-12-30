@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: silver
+    catalog: training_lakehouse
+    schema: silver
+    description: Cleaned, deduplicated, privacy-masked Garmin + Toronto weather tables.
+    tables:
+      - name: slv_activities
+        description: All cleaned, deduplicated Garmin activities (running, lifting, cycling, etc.).
+      - name: slv_activities_weather
+        description: Activities joined to hourly Toronto weather on activity start hour (UTC).
+      - name: slv_activity_streams
+        description: Per-second FIT activity streams with home geofence applied.
+      - name: slv_sleep_daily
+        description: Daily sleep stages and score.
+      - name: slv_hrv_daily
+        description: Daily overnight HRV and 7-day rolling baseline.
+      - name: fueling_athlete_profile
+        description: Athlete anthropometrics, goal, LTHR, and safety floors for fueling.
+      - name: fueling_planned_sessions
+        description: Optional planned future workouts for carb pre-loading and meal timing.

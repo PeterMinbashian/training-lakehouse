@@ -1,0 +1,22 @@
+name: training_lakehouse
+version: "1.0.0"
+config-version: 2
+
+profile: training_lakehouse
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  training_lakehouse:
+    gold:
+      +schema: gold
+      +materialized: table
+      +file_format: delta
+      +tblproperties:
+        delta.autoOptimize.optimizeWrite: "true"
+      +persist_docs:
+        relation: true
+        columns: true

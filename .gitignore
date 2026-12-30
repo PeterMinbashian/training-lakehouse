@@ -1,0 +1,24 @@
+# Secrets & personal data — NEVER commit
+.env
+*.env
+!.env.example
+.garminconnect/
+garmin_export/
+data/
+*.fit
+*.FIT
+*.tcx
+*.zip
+Activities*.csv
+
+# Python / tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.databricks/
+dbt/**/target/
+dbt/**/dbt_packages/
+dbt/**/logs/
+profiles.yml
+.DS_Store

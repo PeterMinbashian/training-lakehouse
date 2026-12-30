@@ -1,0 +1,132 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar spine spanning all recorded Garmin activities.
+    columns:
+      - name: calendar_date
+        tests: [unique, not_null]
+      - name: season
+        tests:
+          - accepted_values:
+              values: ['winter', 'spring', 'summer', 'autumn']
+
+  - name: fct_activities
+    description: All Garmin activities (running, strength_training, cycling, etc.) enriched with weather and sleep/HRV.
+    columns:
+      - name: activity_id
+        tests: [unique, not_null]
+      - name: activity_date
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: calendar_date
+      - name: sport
+        tests: [not_null]
+
+  - name: fct_runs
+    description: Runs-only fact table enriched with Toronto hourly weather and daily sleep/HRV.
+    columns:
+      - name: activity_id
+        tests: [unique, not_null]
+      - name: run_date
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: calendar_date
+      - name: sport
+        tests:
+          - accepted_values:
+              values: ['running']
+      - name: intensity_zone
+        tests:
+          - accepted_values:
+              values: ['easy_z1_z2', 'aerobic_z2_z3', 'tempo_z4', 'threshold_z5', 'unknown']
+
+  - name: agg_training_load_daily
+    description: Daily training load, 7-day acute load, 28-day chronic load, and ACWR.
+    columns:
+      - name: calendar_date
+        tests: [unique, not_null]
+      - name: acwr_zone
+        tests:
+          - accepted_values:
+              values: ['building_baseline', 'undertraining', 'optimal', 'caution', 'high_injury_risk']
+
+  - name: agg_training_load_weekly
+    description: Weekly volume, long run distance, intensity distribution, and ACWR.
+    columns:
+      - name: week_start_date
+        tests: [unique, not_null]
+
+  - name: agg_efficiency_trend
+    description: Weekly pace-at-heart-rate efficiency trends across fixed HR bands.
+    columns:
+      - name: week_start_date
+        tests: [not_null]
+      - name: hr_band
+        tests:
+          - accepted_values:
+              values: ['130-144 bpm (easy)', '145-154 bpm (aerobic)', '155-169 bpm (tempo)']
+
+  - name: agg_weather_pace_impact
+    description: Running pace and efficiency delta across Toronto temperature and humidity buckets.
+    columns:
+      - name: temp_bucket
+        tests: [not_null]
+
+  - name: agg_pb_progression
+    description: Personal best progression over time for 5K+, 10K+, Half Marathon+, and Marathon+ runs.
+    columns:
+      - name: distance_band
+        tests:
+          - accepted_values:
+              values: ['5K+', '10K+', 'Half Marathon+', 'Marathon+']
+
+  - name: agg_recovery_vs_performance
+    description: Daily sleep duration/score and overnight HRV joined to next-day running efficiency.
+    columns:
+      - name: calendar_date
+        tests: [unique, not_null]
+
+  - name: fct_fueling_daily_targets
+    description: >
+      Periodized daily calorie and macronutrient targets (fuel for the work required)
+      with RED-S energy availability guardrails. General sports-nutrition guidance; not medical advice.
+    columns:
+      - name: calendar_date
+        description: Calendar date (PK).
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: calendar_date
+      - name: day_type
+        description: Periodization day classification driving carbohydrate scaling.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['rest', 'easy_aerobic', 'pre_load_easy', 'quality_or_double', 'long_or_race']
+      - name: goal
+        description: Active energy balance goal.
+        tests:
+          - accepted_values:
+              values: ['maintain', 'cut', 'build']
+      - name: calorie_target_kcal
+        description: Daily calorie target after applying safety floor and deficit clamping.
+        tests: [not_null]
+      - name: protein_g
+        description: Daily protein target in grams (1.8-2.2 g/kg).
+        tests: [not_null]
+      - name: carbs_g
+        description: Periodized daily carbohydrate target in grams (4.5-9.5 g/kg).
+        tests: [not_null]
+      - name: fat_g
+        description: Remaining calories as fat with a 0.8 g/kg endocrine health floor.
+        tests: [not_null]
+      - name: fiber_g
+        description: Daily fiber target (14 g/1000 kcal, capped on pre-load/long days for GI comfort).
+        tests: [not_null]

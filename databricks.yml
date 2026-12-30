@@ -1,0 +1,27 @@
+# Databricks Asset Bundle (DAB) — native Infrastructure-as-Code for Databricks.
+# Deploy: databricks bundle deploy -t dev -p <your-profile>
+# Run:    databricks bundle run training_lakehouse_daily -t dev -p <your-profile>
+
+bundle:
+  name: training_lakehouse
+
+include:
+  - resources/*.yml
+
+variables:
+  alert_email:
+    description: Email address for job failure notifications (override with --var="alert_email=you@example.com")
+    default: ""
+  garmin_lookback_days:
+    description: Days to scan on scheduled incremental pulls (0 = full backfill)
+    default: "14"
+  garmin_wellness_days:
+    description: Days of sleep/HRV to scan on scheduled incremental pulls
+    default: "14"
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production

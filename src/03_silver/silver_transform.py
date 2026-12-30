@@ -16,6 +16,10 @@
 
 # COMMAND ----------
 
+# MAGIC %pip install -q fitdecode
+
+# COMMAND ----------
+
 import _bootstrap  # noqa: F401
 
 import json

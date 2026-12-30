@@ -1,0 +1,94 @@
+# Scheduled Databricks Workflow: Ingest -> Bronze -> Silver -> Gold -> Fueling -> ML
+# Runs on Serverless compute (Databricks Free Edition compatible).
+
+resources:
+  jobs:
+    training_lakehouse_daily:
+      name: "[${bundle.target}] Training Lakehouse — Daily Medallion Pipeline"
+      description: >
+        End-to-end daily refresh: Garmin Personal API + Open-Meteo weather -> Auto Loader Bronze ->
+        Silver (FIT decoding, 500m privacy geofence, DQ) -> Gold (dbt marts + Fueling Engine) -> MLflow readiness.
+
+      schedule:
+        quartz_cron_expression: "0 0 11 * * ?"   # 06:00 America/Toronto (11:00 UTC)
+        timezone_id: "UTC"
+        pause_status: PAUSED                      # Unpause in UI or set UNPAUSED for prod
+
+      email_notifications:
+        on_failure:
+          - ${var.alert_email}
+        no_alert_for_skipped_runs: true
+
+      max_concurrent_runs: 1
+
+      environments:
+        - environment_key: serverless_default
+          spec:
+            client: "2"
+            dependencies:
+              - fitdecode==0.10.0
+              - scikit-learn>=1.5
+
+      tasks:
+        - task_key: ingest_garmin_api
+          environment_key: serverless_default
+          notebook_task:
+            notebook_path: ../src/01_ingest/garmin_api_pull.py
+            base_parameters:
+              lookback_days: "${var.garmin_lookback_days}"
+              wellness_days: "${var.garmin_wellness_days}"
+
+        - task_key: ingest_weather
+          environment_key: serverless_default
+          notebook_task:
+            notebook_path: ../src/01_ingest/weather_pull.py
+            base_parameters:
+              start_year: "2024"
+
+        - task_key: bronze_autoloader
+          depends_on:
+            - task_key: ingest_garmin_api
+            - task_key: ingest_weather
+          environment_key: serverless_default
+          notebook_task:
+            notebook_path: ../src/02_bronze/bronze_autoloader.py
+            base_parameters:
+              run_id: "{{job.run_id}}"
+
+        - task_key: silver_transform
+          depends_on:
+            - task_key: bronze_autoloader
+          environment_key: serverless_default
+          notebook_task:
+            notebook_path: ../src/03_silver/silver_transform.py
+            base_parameters:
+              run_id: "{{job.run_id}}"
+
+        - task_key: silver_fueling_inputs
+          depends_on:
+            - task_key: bronze_autoloader
+          environment_key: serverless_default
+          notebook_task:
+            notebook_path: ../src/03_silver/fueling_inputs.py
+
+        - task_key: gold_marts
+          depends_on:
+            - task_key: silver_transform
+            - task_key: silver_fueling_inputs
+          environment_key: serverless_default
+          notebook_task:
+            notebook_path: ../src/04_gold/gold_build.py
+
+        - task_key: gold_fueling_engine
+          depends_on:
+            - task_key: gold_marts
+          environment_key: serverless_default
+          notebook_task:
+            notebook_path: ../src/04_gold/fueling_engine.py
+
+        - task_key: ml_readiness_model
+          depends_on:
+            - task_key: gold_fueling_engine
+          environment_key: serverless_default
+          notebook_task:
+            notebook_path: ../src/05_ml/train_readiness_model.py

@@ -1,29 +1,29 @@
 [
   {
+    "date": "2026-12-30",
+    "title": "Why I Built This Log: Chasing 66 Minutes in the Half",
+    "tag": "Journey",
+    "rpe": 5,
+    "legs_feel": "Fresh",
+    "linked_run": "Rest Day · Resetting for Next Block",
+    "body": "Trying to run ~100 km a week through a Toronto winter while lifting three times a week means the small margins start to matter — sleep, carb timing before big sessions, and knowing when to back off before a niggle turns into an injury.\n\nThis journal is where I'm documenting the build as it actually unfolds: the good days where rhythm feels effortless, the heavy-legged Tuesday mornings, and what the numbers look like alongside how my body actually felt."
+  },
+  {
     "date": "2026-12-29",
-    "title": "Triple-Session Winter Grind: Bike, Strength, and 16 km in Toronto",
+    "title": "Stacking Bike, Weights, and 16 km in the Cold",
     "tag": "Workout",
     "rpe": 7,
     "legs_feel": "Solid",
     "linked_run": "16.03 km Run + 37 min Strength + 10 min Bike",
-    "body": "Stacked an indoor bike warm-up straight into a 37-minute gym strength block in the morning, then got out for 16 km in the late afternoon. Legs felt surprisingly springy after lifting — fueling up on carbs the evening before (pre-load day) made a noticeable difference in the final 5 km."
+    "body": "Hit the gym in the morning for a quick bike warm-up and 37 minutes of strength work, then got outside late afternoon for 16 km. Usually my legs feel flat on double days, but prioritizing carbs the night before kept the last 5 km feeling controlled instead of a survival slog."
   },
   {
     "date": "2026-12-20",
-    "title": "25 km Long Run — Building Toward 100 km Weeks",
+    "title": "25 km Sunday Long Run — Dialing In Fueling",
     "tag": "Long Run",
     "rpe": 8,
     "legs_feel": "Fresh",
     "linked_run": "25.02 km · Toronto Running",
-    "body": "Cruised through 25 km on a cold Toronto morning. Focused on staying relaxed aerobically and practicing 60–70 g/hr carb intake during the second hour so race-day fueling feels automatic."
-  },
-  {
-    "date": "2026-12-30",
-    "title": "Shipping the Training Lakehouse on Databricks",
-    "tag": "Engineering",
-    "rpe": 5,
-    "legs_feel": "Fresh",
-    "linked_run": "Rest Day · 2,211 kcal Target",
-    "body": "Wired up the official Garmin Connect Personal API into Databricks Free Edition with Unity Catalog, Auto Loader, 500 m home-geofence privacy masking, dbt gold marts, and a 4-layer periodized fueling engine. Taking today as a full recovery day before the next block."
+    "body": "Solid 25 km morning effort. Main focus wasn't forcing pace — it was staying relaxed aerobically and practicing taking in carbs consistently past the 75-minute mark so half-marathon and long-run fueling feels automatic."
   }
 ]

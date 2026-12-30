@@ -18,12 +18,26 @@ os.environ.setdefault("ENV", "local")
 
 from pyspark.sql import functions as F  # noqa: E402
 
-from common.config import LOCAL_ROOT, table_path  # noqa: E402
+from common.config import LOCAL_ROOT, REPO_ROOT, table_path  # noqa: E402
 from common.spark import get_spark  # noqa: E402
 
 spark = get_spark()
 OUT = Path(LOCAL_ROOT) / "report"
 OUT.mkdir(parents=True, exist_ok=True)
+PAGES_OUT = REPO_ROOT / "docs"
+PAGES_OUT.mkdir(parents=True, exist_ok=True)
+
+
+def _sanitize_cell(col: str, val) -> str:
+    if val is None:
+        return "—"
+    s = str(val)
+    if col == "_source_file" or "/Users/" in s:
+        if "landing/" in s:
+            s = s.split("landing/", 1)[-1]
+        else:
+            s = s.rsplit("/", 1)[-1]
+    return s[:56]
 
 
 def _exists(layer: str, name: str) -> bool:
@@ -70,7 +84,7 @@ def _layer_inventory(layer: str, names: list[str]) -> list[dict]:
             "schema": [(f.name, f.dataType.simpleString()) for f in df.schema.fields],
             "history": [(h.version, h.operation, h.timestamp.strftime("%Y-%m-%d %H:%M")) for h in hist],
             "cols": show_cols,
-            "sample": [[str(r[c])[:56] if r[c] is not None else "—" for c in show_cols] for r in sample],
+            "sample": [[_sanitize_cell(c, r[c]) for c in show_cols] for r in sample],
         })
     return items
 
@@ -387,6 +401,10 @@ fp_table_html = "".join(
     </tr>"""
     for r in fp_rows
 ) or "<tr><td colspan='7' class='muted'>Not enough paired days yet.</td></tr>"
+
+# 5. Load git-backed Training Journal / Blog posts (blog/posts.json)
+blog_path = REPO_ROOT / "blog" / "posts.json"
+blog_posts = json.loads(blog_path.read_text()) if blog_path.exists() else []
 
 seed_pace_s = next((p["pace_s"] for p in pb_rows if p["band"] == "10K+"), kpis["avg_pace_s"] - 25.0)
 
@@ -1024,6 +1042,7 @@ dq_html = "".join(
     <nav class="seg-nav" id="main-nav">
       <button class="tab active" data-tab="gold">Performance</button>
       <button class="tab" data-tab="fueling">Fueling &amp; Diet</button>
+      <button class="tab" data-tab="journal">Training Journal</button>
       <button class="tab" data-tab="silver">Silver &amp; DQ ({dq_pass_overall})</button>
       <button class="tab" data-tab="bronze">Bronze &amp; Delta</button>
     </nav>
@@ -1229,7 +1248,79 @@ dq_html = "".join(
     </div>
   </section>
 
-  <!-- TAB 3: SILVER & DQ -->
+  <!-- TAB 3: TRAINING JOURNAL / BLOG -->
+  <section class="view" id="view-journal">
+    <div class="hero-shell" style="grid-template-columns:1fr auto;padding:28px 32px">
+      <div>
+        <div class="hero-spec">03 / TRAINING JOURNAL · RUN NOTES &amp; FEEL LOG</div>
+        <h2 class="hero-title" style="font-size:34px;margin-bottom:8px">How the miles actually felt.</h2>
+        <div class="spec-label" style="color:#8E93A0">Backed by <code>blog/posts.json</code> in GitHub · write a quick draft below or copy JSON to publish permanently.</div>
+      </div>
+      <button id="toggle-composer" class="chip active" style="padding:10px 18px;font-size:13px">+ New Entry</button>
+    </div>
+
+    <div class="card" id="blog-composer" style="display:none;border-color:var(--ink)">
+      <div class="card-head">
+        <h2 class="card-title">Log a Run Update</h2>
+        <span class="spec-label">Saves locally right away · Copy JSON to add to blog/posts.json</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px">
+        <div>
+          <div class="spec-label" style="margin-bottom:4px">Headline</div>
+          <input id="post-title" type="text" placeholder="e.g. 16 km Tempo — Legs felt snappy in -4°C" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px">
+          <div>
+            <div class="spec-label" style="margin-bottom:4px">Date</div>
+            <input id="post-date" type="date" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-family:'IBM Plex Mono',monospace;font-size:12px">
+          </div>
+          <div>
+            <div class="spec-label" style="margin-bottom:4px">Tag</div>
+            <select id="post-tag" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:12px">
+              <option>Workout</option><option>Long Run</option><option>Race</option><option>Strength</option><option>Recovery</option><option>Engineering</option>
+            </select>
+          </div>
+          <div>
+            <div class="spec-label" style="margin-bottom:4px">Legs Feel</div>
+            <select id="post-feel" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:12px">
+              <option>Fresh</option><option>Solid</option><option>Heavy</option><option>Beat Up</option>
+            </select>
+          </div>
+          <div>
+            <div class="spec-label" style="margin-bottom:4px">RPE (1–10)</div>
+            <input id="post-rpe" type="number" min="1" max="10" value="7" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-family:'IBM Plex Mono',monospace;font-size:12px">
+          </div>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div class="spec-label" style="margin-bottom:4px">Linked Session (optional)</div>
+        <input id="post-run" type="text" placeholder="e.g. 18.0 km · 3:55/km avg · 158 bpm" style="width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:'IBM Plex Mono',monospace;font-size:12px">
+      </div>
+      <div style="margin-bottom:12px">
+        <div class="spec-label" style="margin-bottom:4px">How did it feel?</div>
+        <textarea id="post-body" rows="4" placeholder="Splits, fueling, weather, how the legs responded..." style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;resize:vertical"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button id="save-post-btn" class="chip active" style="background:var(--ink);color:#FFF;border-color:var(--ink)">Publish Entry</button>
+        <button id="copy-blog-json" class="chip" style="background:var(--bg);color:var(--ink);border-color:var(--border)">Copy Full JSON for GitHub</button>
+        <span id="blog-status" class="mono muted" style="font-size:11px"></span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px" id="journal-filters">
+      <button class="chip active" data-tag="All" style="background:var(--ink);color:#FFF;border-color:var(--ink)">All</button>
+      <button class="chip" data-tag="Workout" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Workout</button>
+      <button class="chip" data-tag="Long Run" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Long Run</button>
+      <button class="chip" data-tag="Race" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Race</button>
+      <button class="chip" data-tag="Strength" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Strength</button>
+      <button class="chip" data-tag="Recovery" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Recovery</button>
+      <button class="chip" data-tag="Engineering" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Engineering</button>
+    </div>
+
+    <div id="journal-feed"></div>
+  </section>
+
+  <!-- TAB 4: SILVER & DQ -->
   <section class="view" id="view-silver">
     <div class="privacy-box">
       <strong>Privacy boundary enforced:</strong> Raw GPS stays isolated in Bronze (<code>contains_pii=true</code>).
@@ -1507,8 +1598,114 @@ if (tdeeSeries.length) {{
     }}
   }});
 }}
+
+// Training Journal / Blog (git-backed seed + local browser drafts)
+const seedPosts = {json.dumps(blog_posts)};
+const LS_KEY = 'training_lakehouse_blog_drafts_v1';
+let activeTag = 'All';
+
+function loadAllPosts() {{
+  let drafts = [];
+  try {{ drafts = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); }} catch (e) {{}}
+  const merged = [...drafts, ...seedPosts];
+  merged.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  return merged;
+}}
+
+const feelColor = {{
+  'Fresh': ['#10B981', '#ECFDF5', '#047857'],
+  'Solid': ['#2563EB', '#EFF6FF', '#1D4ED8'],
+  'Heavy': ['#F59E0B', '#FFFBEB', '#B45309'],
+  'Beat Up': ['#E04F33', '#FEF2F0', '#B9381F'],
+}};
+
+function renderJournal() {{
+  const feed = document.getElementById('journal-feed');
+  if (!feed) return;
+  const posts = loadAllPosts().filter(p => activeTag === 'All' || p.tag === activeTag);
+  if (!posts.length) {{
+    feed.innerHTML = `<div class="card muted">No entries tagged "${{activeTag}}" yet. Click <strong>+ New Entry</strong> to write one.</div>`;
+    return;
+  }}
+  feed.innerHTML = posts.map(p => {{
+    const fc = feelColor[p.legs_feel] || ['#64748B', '#F1F5F9', '#475569'];
+    return `
+      <article class="card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="mono muted" style="font-size:12px">${{p.date || ''}}</span>
+            <span class="pr-tag">${{p.tag || 'Update'}}</span>
+            <span class="sport-pill" style="background:${{fc[1]}};color:${{fc[2]}}"><span class="sport-dot" style="background:${{fc[0]}}"></span>${{p.legs_feel || 'Solid'}}</span>
+            <span class="mono muted" style="font-size:11px">RPE ${{p.rpe || '—'}}/10</span>
+          </div>
+          ${{p.linked_run ? `<span class="mono muted" style="font-size:11px">${{p.linked_run}}</span>` : ''}}
+        </div>
+        <h3 style="margin:0 0 8px;font-size:19px;font-weight:700;letter-spacing:-0.02em">${{p.title || 'Untitled'}}</h3>
+        <p style="margin:0;color:var(--ink-soft);line-height:1.65;white-space:pre-line">${{p.body || ''}}</p>
+      </article>`;
+  }}).join('');
+}}
+
+const composer = document.getElementById('blog-composer');
+const postDate = document.getElementById('post-date');
+if (postDate) postDate.value = new Date().toISOString().slice(0, 10);
+
+document.getElementById('toggle-composer')?.addEventListener('click', () => {{
+  composer.style.display = composer.style.display === 'none' ? 'block' : 'none';
+}});
+
+document.getElementById('save-post-btn')?.addEventListener('click', () => {{
+  const title = document.getElementById('post-title').value.trim();
+  const body = document.getElementById('post-body').value.trim();
+  if (!title || !body) {{
+    document.getElementById('blog-status').textContent = 'Add a headline and notes first.';
+    return;
+  }}
+  const entry = {{
+    date: document.getElementById('post-date').value || new Date().toISOString().slice(0, 10),
+    title,
+    tag: document.getElementById('post-tag').value,
+    rpe: Number(document.getElementById('post-rpe').value || 7),
+    legs_feel: document.getElementById('post-feel').value,
+    linked_run: document.getElementById('post-run').value.trim(),
+    body,
+  }};
+  let drafts = [];
+  try {{ drafts = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); }} catch (e) {{}}
+  drafts.unshift(entry);
+  localStorage.setItem(LS_KEY, JSON.stringify(drafts));
+  document.getElementById('post-title').value = '';
+  document.getElementById('post-body').value = '';
+  document.getElementById('post-run').value = '';
+  document.getElementById('blog-status').textContent = 'Published locally! Click "Copy Full JSON for GitHub" to commit permanently.';
+  renderJournal();
+}});
+
+document.getElementById('copy-blog-json')?.addEventListener('click', async () => {{
+  const text = JSON.stringify(loadAllPosts(), null, 2);
+  try {{
+    await navigator.clipboard.writeText(text);
+    document.getElementById('blog-status').textContent = 'Copied! Paste into blog/posts.json and git push.';
+  }} catch (e) {{
+    document.getElementById('blog-status').textContent = 'Clipboard blocked — copy from console.';
+    console.log(text);
+  }}
+}});
+
+document.querySelectorAll('#journal-filters .chip').forEach(btn => btn.addEventListener('click', () => {{
+  document.querySelectorAll('#journal-filters .chip').forEach(x => {{
+    x.style.background = 'var(--surface)'; x.style.color = 'var(--ink)'; x.style.borderColor = 'var(--border)';
+  }});
+  btn.style.background = 'var(--ink)'; btn.style.color = '#FFF'; btn.style.borderColor = 'var(--ink)';
+  activeTag = btn.dataset.tag;
+  renderJournal();
+}}));
+renderJournal();
 </script>
 </body>
 </html>
 """)
+html_out = (OUT / "index.html").read_text()
+(PAGES_OUT / "index.html").write_text(html_out)
 print(f"report -> {OUT / 'index.html'}")
+print(f"github pages -> {PAGES_OUT / 'index.html'}")

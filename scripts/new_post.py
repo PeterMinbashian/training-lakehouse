@@ -1,4 +1,4 @@
-"""Local CLI to write & publish a new Training Journal post from your Mac.
+"""Local CLI to write & publish a new Nutrition & Performance Journal entry from your Mac.
 
 Usage:
     python scripts/new_post.py
@@ -14,8 +14,9 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BLOG_PATH = REPO_ROOT / "blog" / "posts.json"
-TAGS = ["Journey", "Workout", "Long Run", "Race", "Strength", "Recovery"]
-FEELS = ["Fresh", "Solid", "Heavy", "Beat Up"]
+TAGS = ["Diet Experiment", "Pre-Run Fuel", "Long Run Fuel", "Recovery Fuel", "Race Prep", "Training Note"]
+FEELS = ["Dialed In", "Solid", "Flat", "Heavy"]
+GI_LEVELS = ["Zero Issues", "Mild", "Rough"]
 
 
 def _choose(prompt: str, options: list[str], default: str) -> str:
@@ -30,24 +31,26 @@ def _choose(prompt: str, options: list[str], default: str) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Publish a new Training Journal entry from your computer.")
+    parser = argparse.ArgumentParser(description="Publish a new Nutrition & Performance Journal entry.")
     parser.add_argument("--push", action="store_true", help="Commit and push to GitHub Pages after rebuilding.")
     args = parser.parse_args()
 
-    print("\n--- New Training Journal Entry ---\n")
+    print("\n--- New Nutrition & Performance Journal Entry ---\n")
     title = input("Title: ").strip()
     if not title:
         print("Aborted: title is required.")
         sys.exit(1)
 
     post_date = input(f"Date YYYY-MM-DD (default: {date.today().isoformat()}): ").strip() or date.today().isoformat()
-    tag = _choose("Tag", TAGS, "Journey")
-    feel = _choose("How did your legs feel?", FEELS, "Solid")
+    tag = _choose("Category", TAGS, "Diet Experiment")
+    diet_experiment = input("What food / diet experiment did you test?: ").strip()
+    gi_comfort = _choose("GI / Stomach comfort", GI_LEVELS, "Zero Issues")
+    feel = _choose("Energy & Legs feel", FEELS, "Solid")
     rpe_raw = input("RPE 1-10 (default: 7): ").strip()
     rpe = int(rpe_raw) if rpe_raw.isdigit() else 7
-    linked_run = input("Linked session summary (optional, e.g. 16.0 km · 3:55/km): ").strip()
+    linked_run = input("Linked session (optional, e.g. 16.0 km · 3:55/km): ").strip()
 
-    print("\nWrite your update below. Press Enter on an empty line twice (or Ctrl+D) when finished:")
+    print("\nWrite your journal notes below. Press Enter on an empty line twice (or Ctrl+D) when finished:")
     lines: list[str] = []
     empty_streak = 0
     try:
@@ -74,16 +77,17 @@ def main() -> None:
         "date": post_date,
         "title": title,
         "tag": tag,
-        "rpe": rpe,
+        "diet_experiment": diet_experiment,
+        "gi_comfort": gi_comfort,
         "legs_feel": feel,
+        "rpe": rpe,
         "linked_run": linked_run,
         "body": body,
     })
     posts.sort(key=lambda p: p.get("date", ""), reverse=True)
     BLOG_PATH.write_text(json.dumps(posts, indent=2) + "\n")
-    print(f"\nSaved entry to {BLOG_PATH} ({len(posts)} total posts).")
+    print(f"\nSaved journal entry to {BLOG_PATH} ({len(posts)} total entries).")
 
-    # Rebuild docs/index.html & data/report/index.html
     env = dict(os.environ)
     env.setdefault("ENV", "local")
     env.setdefault("JAVA_HOME", "/opt/homebrew/opt/openjdk@17")

@@ -1251,19 +1251,19 @@ dq_html = "".join(
   <!-- TAB 3: TRAINING JOURNAL / BLOG (READ-ONLY PUBLIC JOURNEY) -->
   <section class="view" id="view-journal">
     <div class="hero-shell" style="grid-template-columns:1fr;padding:28px 34px">
-      <div class="hero-spec">03 / TRAINING JOURNAL · ROAD TO 66 MIN HALF MARATHON</div>
-      <h2 class="hero-title" style="font-size:36px;margin-bottom:8px">The build, in my own words.</h2>
-      <div class="spec-label" style="color:#8E93A0">Honest notes on how the 100 km weeks, gym sessions, and Toronto weather actually feel.</div>
+      <div class="hero-spec">03 / PERFORMANCE &amp; NUTRITION EXPERIMENT JOURNAL</div>
+      <h2 class="hero-title" style="font-size:36px;margin-bottom:8px">Testing foods, fuel, and feel.</h2>
+      <div class="spec-label" style="color:#8E93A0">Documenting diet experiments, carb timing, GI comfort, and how different fueling setups translate to running performance.</div>
     </div>
 
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px" id="journal-filters">
       <button class="chip active" data-tag="All" style="background:var(--ink);color:#FFF;border-color:var(--ink)">All</button>
-      <button class="chip" data-tag="Journey" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Journey</button>
-      <button class="chip" data-tag="Workout" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Workout</button>
-      <button class="chip" data-tag="Long Run" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Long Run</button>
-      <button class="chip" data-tag="Race" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Race</button>
-      <button class="chip" data-tag="Strength" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Strength</button>
-      <button class="chip" data-tag="Recovery" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Recovery</button>
+      <button class="chip" data-tag="Diet Experiment" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Diet Experiment</button>
+      <button class="chip" data-tag="Pre-Run Fuel" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Pre-Run Fuel</button>
+      <button class="chip" data-tag="Long Run Fuel" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Long Run Fuel</button>
+      <button class="chip" data-tag="Recovery Fuel" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Recovery Fuel</button>
+      <button class="chip" data-tag="Race Prep" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Race Prep</button>
+      <button class="chip" data-tag="Training Note" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Training Note</button>
     </div>
 
     <div id="journal-feed"></div>
@@ -1553,10 +1553,11 @@ const journalPosts = {json.dumps(blog_posts)}.sort((a, b) => (b.date || '').loca
 let activeTag = 'All';
 
 const feelColor = {{
+  'Dialed In': ['#10B981', '#ECFDF5', '#047857'],
   'Fresh': ['#10B981', '#ECFDF5', '#047857'],
   'Solid': ['#2563EB', '#EFF6FF', '#1D4ED8'],
-  'Heavy': ['#F59E0B', '#FFFBEB', '#B45309'],
-  'Beat Up': ['#E04F33', '#FEF2F0', '#B9381F'],
+  'Flat': ['#F59E0B', '#FFFBEB', '#B45309'],
+  'Heavy': ['#E04F33', '#FEF2F0', '#B9381F'],
 }};
 
 function renderJournal() {{
@@ -1574,13 +1575,15 @@ function renderJournal() {{
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
             <span class="mono muted" style="font-size:12px">${{p.date || ''}}</span>
-            <span class="pr-tag">${{p.tag || 'Journey'}}</span>
+            <span class="pr-tag">${{p.tag || 'Diet Experiment'}}</span>
             <span class="sport-pill" style="background:${{fc[1]}};color:${{fc[2]}}"><span class="sport-dot" style="background:${{fc[0]}}"></span>${{p.legs_feel || 'Solid'}}</span>
+            ${{p.gi_comfort ? `<span class="pr-tag">GI: ${{p.gi_comfort}}</span>` : ''}}
             <span class="mono muted" style="font-size:11px">RPE ${{p.rpe || '—'}}/10</span>
           </div>
           ${{p.linked_run ? `<span class="mono muted" style="font-size:11px">${{p.linked_run}}</span>` : ''}}
         </div>
         <h3 style="margin:0 0 10px;font-size:21px;font-weight:700;letter-spacing:-0.025em">${{p.title || 'Untitled'}}</h3>
+        ${{p.diet_experiment ? `<div style="background:var(--bg);border-left:3px solid var(--cobalt);border-radius:6px;padding:9px 12px;margin-bottom:12px;font-family:'IBM Plex Mono',monospace;font-size:12px"><strong style="color:var(--ink)">TESTED:</strong> ${{p.diet_experiment}}</div>` : ''}}
         <p style="margin:0;color:var(--ink-soft);font-size:15px;line-height:1.72;white-space:pre-line">${{p.body || ''}}</p>
       </article>`;
   }}).join('');

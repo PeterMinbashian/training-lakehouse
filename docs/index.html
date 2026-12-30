@@ -1112,19 +1112,19 @@
   <!-- TAB 3: TRAINING JOURNAL / BLOG (READ-ONLY PUBLIC JOURNEY) -->
   <section class="view" id="view-journal">
     <div class="hero-shell" style="grid-template-columns:1fr;padding:28px 34px">
-      <div class="hero-spec">03 / TRAINING JOURNAL · ROAD TO 66 MIN HALF MARATHON</div>
-      <h2 class="hero-title" style="font-size:36px;margin-bottom:8px">The build, in my own words.</h2>
-      <div class="spec-label" style="color:#8E93A0">Honest notes on how the 100 km weeks, gym sessions, and Toronto weather actually feel.</div>
+      <div class="hero-spec">03 / PERFORMANCE &amp; NUTRITION EXPERIMENT JOURNAL</div>
+      <h2 class="hero-title" style="font-size:36px;margin-bottom:8px">Testing foods, fuel, and feel.</h2>
+      <div class="spec-label" style="color:#8E93A0">Documenting diet experiments, carb timing, GI comfort, and how different fueling setups translate to running performance.</div>
     </div>
 
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px" id="journal-filters">
       <button class="chip active" data-tag="All" style="background:var(--ink);color:#FFF;border-color:var(--ink)">All</button>
-      <button class="chip" data-tag="Journey" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Journey</button>
-      <button class="chip" data-tag="Workout" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Workout</button>
-      <button class="chip" data-tag="Long Run" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Long Run</button>
-      <button class="chip" data-tag="Race" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Race</button>
-      <button class="chip" data-tag="Strength" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Strength</button>
-      <button class="chip" data-tag="Recovery" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Recovery</button>
+      <button class="chip" data-tag="Diet Experiment" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Diet Experiment</button>
+      <button class="chip" data-tag="Pre-Run Fuel" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Pre-Run Fuel</button>
+      <button class="chip" data-tag="Long Run Fuel" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Long Run Fuel</button>
+      <button class="chip" data-tag="Recovery Fuel" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Recovery Fuel</button>
+      <button class="chip" data-tag="Race Prep" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Race Prep</button>
+      <button class="chip" data-tag="Training Note" style="background:var(--surface);color:var(--ink);border-color:var(--border)">Training Note</button>
     </div>
 
     <div id="journal-feed"></div>
@@ -1373,7 +1373,7 @@
 </main>
 
 <footer>
-  <span>Generated 2026-12-30 18:30 · Databricks Delta Lake (local mode)</span>
+  <span>Generated 2026-12-30 18:33 · Databricks Delta Lake (local mode)</span>
   <span>Zero credentials or raw GPS rendered</span>
 </footer>
 
@@ -1625,14 +1625,15 @@ if (tdeeSeries.length) {
 }
 
 // Training Journal / Blog (read-only on site; authored locally via scripts/new_post.py)
-const journalPosts = [{"date": "2026-12-30", "title": "Testing", "tag": "Journey", "rpe": 10, "legs_feel": "Excited to start my blogs here! I am going to journey my fitness journey but more importantly, test out different things I see online to attempt to improve my speed which I never tried when in University.", "linked_run": "", "body": "Excited to start my blogs here! I am going to journey my fitness journey but more importantly, test out different things I see online to attempt to improve my speed which I never tried when in University."}, {"date": "2026-12-30", "title": "Why I Built This Log: Chasing 66 Minutes in the Half", "tag": "Journey", "rpe": 5, "legs_feel": "Fresh", "linked_run": "Rest Day \u00b7 Resetting for Next Block", "body": "Trying to run ~100 km a week through a Toronto winter while lifting three times a week means the small margins start to matter \u2014 sleep, carb timing before big sessions, and knowing when to back off before a niggle turns into an injury.\n\nThis journal is where I'm documenting the build as it actually unfolds: the good days where rhythm feels effortless, the heavy-legged Tuesday mornings, and what the numbers look like alongside how my body actually felt."}, {"date": "2026-12-29", "title": "Stacking Bike, Weights, and 16 km in the Cold", "tag": "Workout", "rpe": 7, "legs_feel": "Solid", "linked_run": "16.03 km Run + 37 min Strength + 10 min Bike", "body": "Hit the gym in the morning for a quick bike warm-up and 37 minutes of strength work, then got outside late afternoon for 16 km. Usually my legs feel flat on double days, but prioritizing carbs the night before kept the last 5 km feeling controlled instead of a survival slog."}, {"date": "2026-12-20", "title": "25 km Sunday Long Run \u2014 Dialing In Fueling", "tag": "Long Run", "rpe": 8, "legs_feel": "Fresh", "linked_run": "25.02 km \u00b7 Toronto Running", "body": "Solid 25 km morning effort. Main focus wasn't forcing pace \u2014 it was staying relaxed aerobically and practicing taking in carbs consistently past the 75-minute mark so half-marathon and long-run fueling feels automatic."}].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+const journalPosts = [{"date": "2026-12-30", "title": "Starting the Fueling Experiment Log", "tag": "Diet Experiment", "diet_experiment": "Periodized carb targets (4.5 g/kg rest -> 9.5 g/kg long) + 2.0 g/kg protein on lift days", "gi_comfort": "Zero Issues", "legs_feel": "Dialed In", "rpe": 5, "linked_run": "Rest Day \u00b7 Baseline Reset", "body": "Using this block of training to systematically experiment with different foods, meal timings, and carb loads to figure out what actually translates to better running performance and faster recovery.\n\nInstead of guessing, every entry here pairs what I ate and when I ate it with how my stomach, energy, and legs actually responded on the road and in the gym."}, {"date": "2026-12-29", "title": "Testing a Pre-Load Dinner Before a Triple-Session Day", "tag": "Pre-Run Fuel", "diet_experiment": "High-carb jasmine rice + chicken dinner the night before; sourdough + honey 90 min pre-run", "gi_comfort": "Zero Issues", "legs_feel": "Solid", "rpe": 7, "linked_run": "16.03 km Run + 37 min Strength + 10 min Bike", "body": "Stacked an indoor bike warm-up and 37-minute lift in the morning, then ran 16 km late afternoon. Keeping fat and fiber low in the pre-run window meant zero stomach issues even after lifting earlier, and bumping carbs the night before kept my legs from going flat in the final 5 km."}, {"date": "2026-12-20", "title": "25 km Long Run \u2014 Testing 65 g/hr Carbs Past 75 Minutes", "tag": "Long Run Fuel", "diet_experiment": "Bagel + banana pre-run; ~65 g/hr carb drink mix + gels during", "gi_comfort": "Zero Issues", "legs_feel": "Dialed In", "rpe": 8, "linked_run": "25.02 km \u00b7 Toronto Running", "body": "Practiced taking in carbs consistently every 25 minutes during a cold 25 km morning run. Gut handled ~65 g/hr well with no sloshing, and post-run recovery felt noticeably quicker than under-fueled long runs in the past."}].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 let activeTag = 'All';
 
 const feelColor = {
+  'Dialed In': ['#10B981', '#ECFDF5', '#047857'],
   'Fresh': ['#10B981', '#ECFDF5', '#047857'],
   'Solid': ['#2563EB', '#EFF6FF', '#1D4ED8'],
-  'Heavy': ['#F59E0B', '#FFFBEB', '#B45309'],
-  'Beat Up': ['#E04F33', '#FEF2F0', '#B9381F'],
+  'Flat': ['#F59E0B', '#FFFBEB', '#B45309'],
+  'Heavy': ['#E04F33', '#FEF2F0', '#B9381F'],
 };
 
 function renderJournal() {
@@ -1650,13 +1651,15 @@ function renderJournal() {
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
             <span class="mono muted" style="font-size:12px">${p.date || ''}</span>
-            <span class="pr-tag">${p.tag || 'Journey'}</span>
+            <span class="pr-tag">${p.tag || 'Diet Experiment'}</span>
             <span class="sport-pill" style="background:${fc[1]};color:${fc[2]}"><span class="sport-dot" style="background:${fc[0]}"></span>${p.legs_feel || 'Solid'}</span>
+            ${p.gi_comfort ? `<span class="pr-tag">GI: ${p.gi_comfort}</span>` : ''}
             <span class="mono muted" style="font-size:11px">RPE ${p.rpe || '—'}/10</span>
           </div>
           ${p.linked_run ? `<span class="mono muted" style="font-size:11px">${p.linked_run}</span>` : ''}
         </div>
         <h3 style="margin:0 0 10px;font-size:21px;font-weight:700;letter-spacing:-0.025em">${p.title || 'Untitled'}</h3>
+        ${p.diet_experiment ? `<div style="background:var(--bg);border-left:3px solid var(--cobalt);border-radius:6px;padding:9px 12px;margin-bottom:12px;font-family:'IBM Plex Mono',monospace;font-size:12px"><strong style="color:var(--ink)">TESTED:</strong> ${p.diet_experiment}</div>` : ''}
         <p style="margin:0;color:var(--ink-soft);font-size:15px;line-height:1.72;white-space:pre-line">${p.body || ''}</p>
       </article>`;
   }).join('');

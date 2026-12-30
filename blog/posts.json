@@ -1,38 +1,35 @@
 [
   {
     "date": "2026-12-30",
-    "title": "Testing",
-    "tag": "Journey",
-    "rpe": 10,
-    "legs_feel": "Excited to start my blogs here! I am going to journey my fitness journey but more importantly, test out different things I see online to attempt to improve my speed which I never tried when in University.",
-    "linked_run": "",
-    "body": "Excited to start my blogs here! I am going to journey my fitness journey but more importantly, test out different things I see online to attempt to improve my speed which I never tried when in University."
-  },
-  {
-    "date": "2026-12-30",
-    "title": "Why I Built This Log: Chasing 66 Minutes in the Half",
-    "tag": "Journey",
+    "title": "Starting the Fueling Experiment Log",
+    "tag": "Diet Experiment",
+    "diet_experiment": "Periodized carb targets (4.5 g/kg rest -> 9.5 g/kg long) + 2.0 g/kg protein on lift days",
+    "gi_comfort": "Zero Issues",
+    "legs_feel": "Dialed In",
     "rpe": 5,
-    "legs_feel": "Fresh",
-    "linked_run": "Rest Day \u00b7 Resetting for Next Block",
-    "body": "Trying to run ~100 km a week through a Toronto winter while lifting three times a week means the small margins start to matter \u2014 sleep, carb timing before big sessions, and knowing when to back off before a niggle turns into an injury.\n\nThis journal is where I'm documenting the build as it actually unfolds: the good days where rhythm feels effortless, the heavy-legged Tuesday mornings, and what the numbers look like alongside how my body actually felt."
+    "linked_run": "Rest Day · Baseline Reset",
+    "body": "Using this block of training to systematically experiment with different foods, meal timings, and carb loads to figure out what actually translates to better running performance and faster recovery.\n\nInstead of guessing, every entry here pairs what I ate and when I ate it with how my stomach, energy, and legs actually responded on the road and in the gym."
   },
   {
     "date": "2026-12-29",
-    "title": "Stacking Bike, Weights, and 16 km in the Cold",
-    "tag": "Workout",
-    "rpe": 7,
+    "title": "Testing a Pre-Load Dinner Before a Triple-Session Day",
+    "tag": "Pre-Run Fuel",
+    "diet_experiment": "High-carb jasmine rice + chicken dinner the night before; sourdough + honey 90 min pre-run",
+    "gi_comfort": "Zero Issues",
     "legs_feel": "Solid",
+    "rpe": 7,
     "linked_run": "16.03 km Run + 37 min Strength + 10 min Bike",
-    "body": "Hit the gym in the morning for a quick bike warm-up and 37 minutes of strength work, then got outside late afternoon for 16 km. Usually my legs feel flat on double days, but prioritizing carbs the night before kept the last 5 km feeling controlled instead of a survival slog."
+    "body": "Stacked an indoor bike warm-up and 37-minute lift in the morning, then ran 16 km late afternoon. Keeping fat and fiber low in the pre-run window meant zero stomach issues even after lifting earlier, and bumping carbs the night before kept my legs from going flat in the final 5 km."
   },
   {
     "date": "2026-12-20",
-    "title": "25 km Sunday Long Run \u2014 Dialing In Fueling",
-    "tag": "Long Run",
+    "title": "25 km Long Run — Testing 65 g/hr Carbs Past 75 Minutes",
+    "tag": "Long Run Fuel",
+    "diet_experiment": "Bagel + banana pre-run; ~65 g/hr carb drink mix + gels during",
+    "gi_comfort": "Zero Issues",
+    "legs_feel": "Dialed In",
     "rpe": 8,
-    "legs_feel": "Fresh",
-    "linked_run": "25.02 km \u00b7 Toronto Running",
-    "body": "Solid 25 km morning effort. Main focus wasn't forcing pace \u2014 it was staying relaxed aerobically and practicing taking in carbs consistently past the 75-minute mark so half-marathon and long-run fueling feels automatic."
+    "linked_run": "25.02 km · Toronto Running",
+    "body": "Practiced taking in carbs consistently every 25 minutes during a cold 25 km morning run. Gut handled ~65 g/hr well with no sloshing, and post-run recovery felt noticeably quicker than under-fueled long runs in the past."
   }
 ]

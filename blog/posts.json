@@ -1,12 +1,21 @@
 [
   {
     "date": "2026-12-30",
+    "title": "Testing",
+    "tag": "Journey",
+    "rpe": 10,
+    "legs_feel": "Excited to start my blogs here! I am going to journey my fitness journey but more importantly, test out different things I see online to attempt to improve my speed which I never tried when in University.",
+    "linked_run": "",
+    "body": "Excited to start my blogs here! I am going to journey my fitness journey but more importantly, test out different things I see online to attempt to improve my speed which I never tried when in University."
+  },
+  {
+    "date": "2026-12-30",
     "title": "Why I Built This Log: Chasing 66 Minutes in the Half",
     "tag": "Journey",
     "rpe": 5,
     "legs_feel": "Fresh",
-    "linked_run": "Rest Day · Resetting for Next Block",
-    "body": "Trying to run ~100 km a week through a Toronto winter while lifting three times a week means the small margins start to matter — sleep, carb timing before big sessions, and knowing when to back off before a niggle turns into an injury.\n\nThis journal is where I'm documenting the build as it actually unfolds: the good days where rhythm feels effortless, the heavy-legged Tuesday mornings, and what the numbers look like alongside how my body actually felt."
+    "linked_run": "Rest Day \u00b7 Resetting for Next Block",
+    "body": "Trying to run ~100 km a week through a Toronto winter while lifting three times a week means the small margins start to matter \u2014 sleep, carb timing before big sessions, and knowing when to back off before a niggle turns into an injury.\n\nThis journal is where I'm documenting the build as it actually unfolds: the good days where rhythm feels effortless, the heavy-legged Tuesday mornings, and what the numbers look like alongside how my body actually felt."
   },
   {
     "date": "2026-12-29",
@@ -19,11 +28,11 @@
   },
   {
     "date": "2026-12-20",
-    "title": "25 km Sunday Long Run — Dialing In Fueling",
+    "title": "25 km Sunday Long Run \u2014 Dialing In Fueling",
     "tag": "Long Run",
     "rpe": 8,
     "legs_feel": "Fresh",
-    "linked_run": "25.02 km · Toronto Running",
-    "body": "Solid 25 km morning effort. Main focus wasn't forcing pace — it was staying relaxed aerobically and practicing taking in carbs consistently past the 75-minute mark so half-marathon and long-run fueling feels automatic."
+    "linked_run": "25.02 km \u00b7 Toronto Running",
+    "body": "Solid 25 km morning effort. Main focus wasn't forcing pace \u2014 it was staying relaxed aerobically and practicing taking in carbs consistently past the 75-minute mark so half-marathon and long-run fueling feels automatic."
   }
 ]
